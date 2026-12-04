@@ -40,7 +40,7 @@ jobs:
         run: pnpm run --if-present lint
 
       - name: Typecheck
-        run: pnpm exec tsc --noEmit
+        run: pnpm typecheck
 
       - name: Build
         run: pnpm build
