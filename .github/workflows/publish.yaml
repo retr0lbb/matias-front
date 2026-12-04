@@ -27,7 +27,7 @@ jobs:
       image: ${{ steps.meta.outputs.image }}
       tag: ${{ steps.meta.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Falha cedo e com mensagem clara se faltar alguma variavel, em vez de
       # publicar uma imagem com URL vazia embutida no bundle.
