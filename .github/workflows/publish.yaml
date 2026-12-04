@@ -1,0 +1,89 @@
+name: Publish
+
+# Constroi a imagem do front e publica no GHCR quando algo entra no branch
+# `deploy` (ou manualmente, pelo botao "Run workflow").
+# O branch `deploy` e protegido: so chega codigo aqui depois do CI verde.
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+
+# Nunca cancela um publish em andamento: duas imagens com SHAs diferentes
+# podem coexistir, mas cancelar no meio deixaria o deploy sem imagem.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write # necessario para o GITHUB_TOKEN publicar no GHCR
+
+jobs:
+  image:
+    name: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Falha cedo e com mensagem clara se faltar alguma variavel, em vez de
+      # publicar uma imagem com URL vazia embutida no bundle.
+      - name: Confere as variaveis do build
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+          CONTACT_MAIL: ${{ vars.CONTACT_MAIL }}
+          CONTACT_NUMBER: ${{ vars.CONTACT_NUMBER }}
+        run: |
+          for v in BACKEND_URL CONTACT_MAIL CONTACT_NUMBER; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Defina a variavel $v em Settings > Secrets and variables > Actions > Variables"
+              exit 1
+            fi
+          done
+
+      # O GHCR exige nome em minusculas. A tag e o SHA curto (7 caracteres),
+      # a mesma que o deploy.sh recebe: ./deploy.sh deploy front <tag>
+      - name: Define nome e tag
+        id: meta
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "image=ghcr.io/${owner}/matias-front" >> "$GITHUB_OUTPUT"
+          echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build e push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
+          # Estas sao as mesmas build args que voce usa no build local.
+          build-args: |
+            BACKEND_URL=${{ vars.BACKEND_URL }}
+            CONTACT_MAIL=${{ vars.CONTACT_MAIL }}
+            CONTACT_NUMBER=${{ vars.CONTACT_NUMBER }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Resumo
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          {
+            echo "### Imagem publicada"
+            echo "\`${IMAGE}:${TAG}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
