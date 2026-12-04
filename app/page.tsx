@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   ClipboardCheck,
-  GraduationCap,
   NotebookPen,
   Send,
   Sparkles,
