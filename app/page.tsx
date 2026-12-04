@@ -55,10 +55,6 @@ function HomeContent() {
             <Sparkles className="size-3.75 text-brand" />
             Conhecer o Pro
           </Button>
-          <div className="hidden h-8 items-center gap-2 rounded-full sm:flex border bg-surface pr-3 pl-2.5 text-[13px] text-ink-2">
-            <GraduationCap className="size-3.75" />6 turmas sincronizadas
-            <span className="size-1.75 rounded-full bg-success" />
-          </div>
         </header>
 
         {/* Mobile: greeting and suggestions centered, composer docked at
