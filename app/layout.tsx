@@ -28,8 +28,16 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "MATIAS — AI Educacional",
-  description: "Assistente de IA para professores",
+  metadataBase: new URL("https://www.matias-ai.tech"),
+  title: { default: "MATIAS — IA para professores", template: "%s | MATIAS" },
+  description:
+    "Assistente de IA para professores focado em qualidade de ensino e produtividade para o professor.",
+  authors: {
+    name: "Matita Tecnologia Educacional",
+    url: "https://www.matita.com.br/",
+  },
+  alternates: { canonical: "/" },
+  openGraph: {},
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
