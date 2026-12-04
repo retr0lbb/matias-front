@@ -28,7 +28,6 @@ jobs:
       CONTACT_NUMBER: "0000000000"
     steps:
       - uses: actions/checkout@v4
-      # Sem `version:`, le o campo "packageManager" do package.json.
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -45,6 +44,3 @@ jobs:
 
       - name: Build
         run: pnpm build
-
-      - uses: actions/cache@v4
-        path: .next/cache
