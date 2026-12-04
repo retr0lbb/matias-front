@@ -46,9 +46,17 @@ export function VerifyEmail() {
   useEffect(() => {
     if (!token) return;
     let cancelled = false;
-    confirm(token).then((next) => {
-      if (!cancelled) setResult(next);
-    });
+    confirm(token)
+      .then((next) => {
+        if (!cancelled) setResult(next);
+      })
+      .catch((err) => {
+        console.log(err);
+        setResult({
+          status: "failed",
+          message: err.message ?? "COULDN VERIFY EMAIL",
+        });
+      });
     return () => {
       cancelled = true;
     };
