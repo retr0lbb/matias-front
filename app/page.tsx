@@ -5,6 +5,7 @@ import {
   Send,
   Sparkles,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthGuard } from "@/components/auth-guard";
 import { Greeting } from "@/components/greeting";
@@ -29,6 +30,10 @@ const suggestions = [
     detail: "Escolha a turma, o prazo e revise antes de enviar",
   },
 ];
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
