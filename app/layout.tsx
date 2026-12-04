@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     name: "Matita Tecnologia Educacional",
     url: "https://www.matita.com.br/",
   },
-  alternates: { canonical: "/" },
   openGraph: {},
 };
 
