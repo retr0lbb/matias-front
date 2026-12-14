@@ -109,7 +109,7 @@ export function VerifyEmail() {
       }
       action={
         user ? (
-          <LinkButton href="/">Continuar para o MATIAS</LinkButton>
+          <LinkButton href="/ai">Continuar para o MATIAS</LinkButton>
         ) : (
           <LinkButton href="/login">Entrar</LinkButton>
         )

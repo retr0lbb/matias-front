@@ -88,7 +88,7 @@ export function ConversationView({
             <p className="max-w-sm text-sm text-muted-foreground">
               Ela pode ter sido apagada, ou o link está errado.
             </p>
-            <Button nativeButton={false} render={<Link href="/" />}>
+            <Button nativeButton={false} render={<Link href="/ai" />}>
               Nova conversa
             </Button>
           </>

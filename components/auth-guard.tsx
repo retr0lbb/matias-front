@@ -23,7 +23,7 @@ type AuthGuardProps = {
   children: ReactNode;
   /**
    * "authenticated": only signed-in users (else → /login).
-   * "guest": only signed-out users (else → /).
+   * "guest": only signed-out users (else → /ai).
    */
   require?: "authenticated" | "guest";
 };
@@ -81,7 +81,7 @@ export function AuthGuard({
 
   useEffect(() => {
     if (decided && !allowed) {
-      router.replace(require === "authenticated" ? "/login" : "/");
+      router.replace(require === "authenticated" ? "/login" : "/ai");
     }
   }, [decided, allowed, require, router]);
 

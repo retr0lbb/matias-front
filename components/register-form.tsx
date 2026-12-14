@@ -88,7 +88,7 @@ export function RegisterForm() {
   const errors = submitted ? validate({ name, email, password }) : {};
 
   function signUpWithGoogle() {
-    window.location.assign(googleLoginUrl(`${window.location.origin}/`));
+    window.location.assign(googleLoginUrl(`${window.location.origin}/ai`));
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {

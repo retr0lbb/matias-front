@@ -25,7 +25,7 @@ export function NewChatView() {
 
   useEffect(() => {
     // Opened directly (e.g. a reload): there's nothing to show here.
-    if (!conversationId) router.replace("/");
+    if (!conversationId) router.replace("/ai");
   }, [conversationId, router]);
 
   if (!conversationId) return null;
