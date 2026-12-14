@@ -1,15 +1,14 @@
 name: Publish
 
-# Constroi a imagem do front e publica no GHCR quando algo entra no branch
-# `deploy` (ou manualmente, pelo botao "Run workflow").
-# O branch `deploy` e protegido: so chega codigo aqui depois do CI verde.
+# Constroi a imagem do front, publica no GHCR e faz o deploy na VPS quando uma
+# Release e PUBLICADA no GitHub (rascunho nao dispara).
+# A imagem recebe duas tags: o nome da release (ex.: v1) e o SHA curto.
+# O deploy usa o nome da release, que e o que aparece no `deploy.sh status`.
 on:
-  push:
-    branches: [deploy]
-  workflow_dispatch:
+  release:
+    types: [published]
 
-# Nunca cancela um publish em andamento: duas imagens com SHAs diferentes
-# podem coexistir, mas cancelar no meio deixaria o deploy sem imagem.
+# Nunca cancela um publish em andamento: cancelar no meio deixaria o deploy sem imagem.
 concurrency:
   group: publish-${{ github.ref }}
   cancel-in-progress: false
@@ -27,7 +26,26 @@ jobs:
       image: ${{ steps.meta.outputs.image }}
       tag: ${{ steps.meta.outputs.tag }}
     steps:
-      - uses: actions/checkout@v7
+      # Historico completo: a validacao abaixo compara o commit com o branch deploy.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 1) O nome precisa servir de tag Docker e passar no ci-entry.sh da VPS.
+      # 2) So vai para producao um commit que esta no branch deploy (passou
+      #    por PR e testes). Release apontando para outro branch e recusada.
+      - name: Valida a release
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+            echo "::error::Nome invalido: '$TAG'. Use letras, numeros, ponto, hifen ou _ (sem espaco nem acento)"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/deploy; then
+            echo "::error::A release precisa apontar para um commit do branch deploy"
+            exit 1
+          fi
 
       # Falha cedo e com mensagem clara se faltar alguma variavel, em vez de
       # publicar uma imagem com URL vazia embutida no bundle.
@@ -44,14 +62,18 @@ jobs:
             fi
           done
 
-      # O GHCR exige nome em minusculas. A tag e o SHA curto (7 caracteres),
-      # a mesma que o deploy.sh recebe: ./deploy.sh deploy front <tag>
-      - name: Define nome e tag
+      # O GHCR exige nome em minusculas.
+      - name: Define nome e tags
         id: meta
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
-          echo "image=ghcr.io/${owner}/matias-front" >> "$GITHUB_OUTPUT"
-          echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          {
+            echo "image=ghcr.io/${owner}/matias-front"
+            echo "tag=${TAG}"
+            echo "sha=${GITHUB_SHA::7}"
+          } >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -66,7 +88,9 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha }}
           # Estas sao as mesmas build args que voce usa no build local.
           build-args: |
             BACKEND_URL=${{ vars.BACKEND_URL }}
@@ -82,10 +106,11 @@ jobs:
         env:
           IMAGE: ${{ steps.meta.outputs.image }}
           TAG: ${{ steps.meta.outputs.tag }}
+          SHA: ${{ steps.meta.outputs.sha }}
         run: |
           {
             echo "### Imagem publicada"
-            echo "\`${IMAGE}:${TAG}\`"
+            echo "\`${IMAGE}:${TAG}\` (= \`:${SHA}\`)"
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
@@ -93,7 +118,8 @@ jobs:
     needs: image
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Ambiente "production": guarda os segredos do SSH e pode restringir o branch.
+    # Ambiente "production": guarda os segredos do SSH. Ele precisa liberar
+    # tags (regra de tag "*"), porque uma release roda a partir de uma tag.
     environment: production
     concurrency:
       group: deploy-production
