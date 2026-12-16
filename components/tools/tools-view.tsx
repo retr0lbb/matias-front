@@ -25,7 +25,7 @@ export function ToolsView() {
 
   function start(tool: ToolCard) {
     setComposerDraft(tool.prompt);
-    router.push("/");
+    router.push("/ai");
   }
 
   return (

@@ -62,7 +62,7 @@ export function LoginForm() {
   const errors = submitted ? validate(email, password) : {};
 
   function signInWithGoogle() {
-    window.location.assign(googleLoginUrl(`${window.location.origin}/`));
+    window.location.assign(googleLoginUrl(`${window.location.origin}/ai`));
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -81,7 +81,7 @@ export function LoginForm() {
         return;
       }
       signIn(await getMe(), remember);
-      router.push("/");
+      router.push("/ai");
     } catch (error) {
       setFormError(loginErrorMessage(error));
     } finally {

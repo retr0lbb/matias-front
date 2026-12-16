@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { AuthGuard } from "@/components/auth-guard";
 
@@ -31,15 +32,18 @@ export function AuthShell({ children, access = "guest" }: AuthShellProps) {
         <footer className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
           <span>© 2026 MATIAS</span>
           <nav className="flex gap-4">
-            {["Termos de uso", "Privacidade", "Ajuda"].map((label) => (
-              <button
-                key={label}
-                type="button"
-                className="cursor-pointer hover:text-foreground"
-              >
-                {label}
-              </button>
-            ))}
+            <Link href="/termos" className="hover:text-foreground">
+              Termos de uso
+            </Link>
+            <Link href="/privacidade" className="hover:text-foreground">
+              Privacidade
+            </Link>
+            <button
+              type="button"
+              className="cursor-pointer hover:text-foreground"
+            >
+              Ajuda
+            </button>
           </nav>
         </footer>
       </div>

@@ -132,7 +132,11 @@ export function CheckEmail() {
         </p>
       </div>
 
-      <Button nativeButton={false} render={<Link href="/" />} className="h-10">
+      <Button
+        nativeButton={false}
+        render={<Link href="/ai" />}
+        className="h-10"
+      >
         Continuar para o MATIAS
       </Button>
     </div>
@@ -154,7 +158,11 @@ function AlreadyVerified({ email }: { email: string }) {
           já está confirmado. Você pode usar o MATIAS normalmente.
         </p>
       </div>
-      <Button nativeButton={false} render={<Link href="/" />} className="h-10">
+      <Button
+        nativeButton={false}
+        render={<Link href="/ai" />}
+        className="h-10"
+      >
         Continuar para o MATIAS
       </Button>
     </div>

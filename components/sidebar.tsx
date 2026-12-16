@@ -270,7 +270,7 @@ function SidebarPanel({
 
       <Button
         nativeButton={false}
-        render={<Link href="/" />}
+        render={<Link href="/ai" />}
         className="h-10 justify-between rounded-[10px] pr-3 pl-3.5 font-medium"
       >
         <span className="flex items-center gap-2.5">
