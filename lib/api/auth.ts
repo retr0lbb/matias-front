@@ -81,7 +81,10 @@ export function resendVerificationEmail() {
   return apiFetch("/auth/email/verification", { method: "POST" });
 }
 
-/** Full-page redirect to Google; the backend sends the user back to `redirectTo`. */
+/**
+ * Full-page redirect to Google; the backend sends the user back to `redirectTo`.
+ * Pass a path like "/ai": absolute URLs are rejected and the backend uses APP_URL instead.
+ */
 export function googleLoginUrl(redirectTo: string) {
   return `${API_BASE}/auth/oidc/google/login?redirectTo=${encodeURIComponent(redirectTo)}`;
 }
