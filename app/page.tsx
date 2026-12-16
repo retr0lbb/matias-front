@@ -49,15 +49,6 @@ const googleScopes = [
   "criar arquivos no seu Google Drive, como o PDF de uma avaliação. O MATIAS só acessa os arquivos que ele mesmo criou.",
 ];
 
-/** Highlights a placeholder that must be filled before publishing. */
-function Todo({ children }: { children: ReactNode }) {
-  return (
-    <mark className="rounded-sm bg-yellow-200 px-1 text-[#1c1a17] dark:bg-yellow-300">
-      {children}
-    </mark>
-  );
-}
-
 function Wordmark({ className }: { className?: string }) {
   return (
     <span
@@ -181,9 +172,7 @@ export default function LandingPage() {
       <footer className="border-t">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 py-10 text-sm text-ink-2 sm:px-8">
           <Wordmark className="text-2xl text-foreground" />
-          <p>
-            Matita Tecnologia Educacional · CNPJ <Todo>[TODO: CNPJ]</Todo>
-          </p>
+          <p>Matita Tecnologia Educacional Ltda. · CNPJ 30.925.075/0001-44</p>
           <nav aria-label="Rodapé">
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <li>
@@ -197,7 +186,14 @@ export default function LandingPage() {
                 </Link>
               </li>
               <li>
-                Contato: <Todo>[TODO: e-mail de suporte]</Todo>
+                Contato:{" "}
+                <a href="mailto:elifas@matita.com.br" className={linkClass}>
+                  elifas@matita.com.br
+                </a>{" "}
+                ·{" "}
+                <a href="tel:+5511942264135" className={linkClass}>
+                  (11) 94226-4135
+                </a>
               </li>
             </ul>
           </nav>

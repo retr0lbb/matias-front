@@ -10,9 +10,10 @@ export type LegalBlock =
   | { type: "table"; head: string[]; rows: string[][] };
 
 // Splits text into plain text, [TODO: ...] markers and [label](url) links.
-// URLs are absolute (https://…) or internal paths (/privacidade).
-const INLINE = /(\[TODO:[^\]]*\]|\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]*\))/g;
-const LINK = /^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]*)\)$/;
+// URLs are absolute (https://…), e-mail (mailto:…) or internal paths (/privacidade).
+const INLINE =
+  /(\[TODO:[^\]]*\]|\[[^\]]+\]\((?:https?:\/\/|mailto:|\/)[^)\s]*\))/g;
+const LINK = /^\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^)\s]*)\)$/;
 
 const linkClass =
   "text-brand underline underline-offset-2 hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -46,8 +47,10 @@ function Inline({ text }: { text: string }) {
               // biome-ignore lint/suspicious/noArrayIndexKey: static content
               key={i}
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(href.startsWith("http") && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
               className={linkClass}
             >
               {label}

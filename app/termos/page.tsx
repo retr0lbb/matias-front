@@ -9,18 +9,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/termos" },
 };
 
-const LAST_UPDATE = "[TODO: data de publicação]";
+const LAST_UPDATE = "16/12/2026 - 11:20";
 
 const sections: LegalBlock[] = [
-  {
-    type: "p",
-    text: "[TODO: este texto é um rascunho. Peça revisão jurídica antes de publicar.]",
-  },
-
   { type: "h2", text: "Sobre estes termos" },
   {
     type: "p",
-    text: "Estes Termos de Uso são as regras para usar o MATIAS, um assistente de inteligência artificial para professores oferecido pela Matita Tecnologia Educacional [TODO: razão social completa], CNPJ [TODO: CNPJ].",
+    text: "Estes Termos de Uso são as regras para usar o MATIAS, um assistente de inteligência artificial para professores oferecido pela Matita Tecnologia Educacional Ltda., CNPJ 30.925.075/0001-44, com sede na Rua Capané, 69, compl. Edif. 5321/92, Granja Carolina, Cotia/SP, CEP 06700-180.",
   },
   {
     type: "p",
@@ -63,15 +58,15 @@ const sections: LegalBlock[] = [
     type: "ul",
     items: [
       "os pagamentos são processados pelo Asaas, por Pix ou cartão de crédito. Os dados de cartão ficam só com o Asaas, nunca no MATIAS;",
-      "a assinatura é renovada [TODO: confirmar se a renovação é automática e como funciona no Pix] ao fim de cada período (mensal ou anual), pelo preço vigente;",
-      "você pode cancelar a assinatura a qualquer momento. O acesso ao plano pago continua até o fim do período já pago [TODO: confirmar];",
+      "a assinatura é renovada ao fim de cada período (mensal ou anual), pelo preço vigente;",
+      "você pode cancelar a assinatura a qualquer momento. O acesso ao plano pago continua até o fim do período já pago;",
       "cancelar a assinatura não apaga sua conta nem seus dados: ela volta para o plano gratuito;",
       "se mudarmos o preço de um plano, avisaremos com antecedência, e o novo preço só vale a partir da renovação seguinte.",
     ],
   },
   {
     type: "p",
-    text: "Pelo Código de Defesa do Consumidor (art. 49), você pode desistir da primeira contratação de um plano pago em até 7 dias, com reembolso integral. Para pedir, escreva para [TODO: e-mail de suporte].",
+    text: "Pelo Código de Defesa do Consumidor (art. 49), você pode desistir da primeira contratação de um plano pago em até 7 dias, com reembolso integral. Para pedir, escreva para [elifas@matita.com.br](mailto:elifas@matita.com.br).",
   },
 
   { type: "h2", text: "Uso aceitável" },
@@ -162,7 +157,7 @@ const sections: LegalBlock[] = [
   },
   {
     type: "p",
-    text: "Dúvidas sobre estes termos: escreva para [TODO: e-mail de suporte].",
+    text: "Dúvidas sobre estes termos: escreva para [elifas@matita.com.br](mailto:elifas@matita.com.br) ou ligue para (11) 94226-4135.",
   },
 ];
 

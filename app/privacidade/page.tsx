@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 };
 
-const LAST_UPDATE = "[TODO: data de publicação]";
+const LAST_UPDATE = "16/12/2026 - 11:20";
 
 const sections: LegalBlock[] = [
   { type: "h2", text: "Quem somos" },
@@ -20,11 +20,11 @@ const sections: LegalBlock[] = [
   {
     type: "ul",
     items: [
-      "Razão social: Matita Tecnologia Educacional [TODO: razão social completa]",
-      "CNPJ: [TODO: CNPJ]",
-      "Endereço: [TODO: endereço]",
-      "Encarregado de proteção de dados (DPO): [TODO: nome do encarregado]",
-      "E-mail para assuntos de privacidade: [TODO: e-mail do encarregado]",
+      "Razão social: Matita Tecnologia Educacional Ltda.",
+      "CNPJ: 30.925.075/0001-44",
+      "Endereço: Rua Capané, 69, compl. Edif. 5321/92, Granja Carolina, Cotia/SP, CEP 06700-180",
+      "Encarregado de proteção de dados (DPO): Henrique Barbosa Sampaio",
+      "E-mail para assuntos de privacidade: [elifas@matita.com.br](mailto:elifas@matita.com.br)",
     ],
   },
 
