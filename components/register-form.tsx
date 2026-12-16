@@ -88,7 +88,8 @@ export function RegisterForm() {
   const errors = submitted ? validate({ name, email, password }) : {};
 
   function signUpWithGoogle() {
-    window.location.assign(googleLoginUrl(`${window.location.origin}/ai`));
+    // Must be a same-site path: the backend drops absolute URLs and falls back to APP_URL.
+    window.location.assign(googleLoginUrl("/ai"));
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
