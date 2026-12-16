@@ -3,11 +3,42 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** One piece of a legal page. Text supports [TODO: ...] and [label](url). */
-export type LegalBlock =
+type LegalBlock =
   | { type: "h2"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] };
+
+/**
+ * Parses the small Markdown subset the legal pages are written in. Blocks
+ * are separated by a blank line: "## " headings, "- " lists, "| a | b |"
+ * tables (the "| --- |" row is skipped) and plain paragraphs.
+ */
+function parseLegalMarkdown(source: string): LegalBlock[] {
+  const cells = (line: string) =>
+    line
+      .replace(/^\||\|$/g, "")
+      .split("|")
+      .map((cell) => cell.trim());
+
+  return source
+    .trim()
+    .split(/\n\s*\n/)
+    .map((chunk): LegalBlock => {
+      const lines = chunk.split("\n").map((line) => line.trim());
+      if (lines[0].startsWith("## ")) {
+        return { type: "h2", text: lines[0].slice(3) };
+      }
+      if (lines.every((line) => line.startsWith("- "))) {
+        return { type: "ul", items: lines.map((line) => line.slice(2)) };
+      }
+      if (lines.every((line) => line.startsWith("|"))) {
+        const [head, , ...rows] = lines;
+        return { type: "table", head: cells(head), rows: rows.map(cells) };
+      }
+      return { type: "p", text: lines.join(" ") };
+    });
+}
 
 // Splits text into plain text, [TODO: ...] markers and [label](url) links.
 // URLs are absolute (https://…), e-mail (mailto:…) or internal paths (/privacidade).
@@ -139,16 +170,20 @@ function renderBlock(block: LegalBlock, i: number): ReactNode {
   }
 }
 
-/** Public, server-rendered legal page (privacy policy, terms of use). */
+/**
+ * Public, server-rendered legal page (privacy policy, terms of use).
+ * `content` is Markdown; see `parseLegalMarkdown` for what it supports.
+ */
 export function LegalDocument({
   title,
   lastUpdate,
-  blocks,
+  content,
 }: {
   title: string;
   lastUpdate: string;
-  blocks: LegalBlock[];
+  content: string;
 }) {
+  const blocks = parseLegalMarkdown(content);
   return (
     <main className="mx-auto w-full max-w-180 flex-1 px-5 pt-8 pb-20 text-base leading-7 sm:pt-12">
       <Link
