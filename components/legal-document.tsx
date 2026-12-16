@@ -166,7 +166,7 @@ export function LegalDocument({
         Última atualização: <Inline text={lastUpdate} />
       </p>
 
-      {blocks.map(renderBlock)}
+      {blocks.map((item, i) => renderBlock(item, i))}
     </main>
   );
 }
